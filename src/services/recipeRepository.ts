@@ -10,8 +10,7 @@ import {
   getDocs,
   where
 } from 'firebase/firestore';
-import { ref, uploadBytes, getDownloadURL, deleteObject } from 'firebase/storage';
-import { db, storage } from './firebase';
+import { db } from './firebase';
 import { Recipe, ShoppingItem } from '../models/types';
 import { scaleRecipe } from '../utils/recipeScaler';
 import { mergeIngredientsWithShoppingItems } from '../utils/ingredientAggregator';
@@ -83,7 +82,7 @@ export async function updateRecipe(
 export async function deleteRecipe(
   householdId: string,
   recipeId: string,
-  imageUrl: string | null
+  _imageUrl: string | null
 ): Promise<void> {
   const recipeRef = doc(db, 'households', householdId, 'recipes', recipeId);
   await deleteDoc(recipeRef);
@@ -93,7 +92,7 @@ export async function deleteRecipe(
  * Gibt den übergebenen Base64-String als "Upload"-Ergebnis zurück (kein externer Storage nötig).
  */
 export async function uploadRecipeImage(
-  householdId: string,
+  _householdId: string,
   base64DataUri: string
 ): Promise<string> {
   return base64DataUri;

@@ -19,14 +19,6 @@ export interface Household {
   createdAt: string;
 }
 
-export interface ShoppingList {
-  id: string;
-  householdId: string;
-  name: string;
-  isDefault: boolean;
-  createdAt: string;
-}
-
 export interface ShoppingItem {
   id: string;
   listId: string;

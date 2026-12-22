@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { 
   StyleSheet, 
   Text, 
@@ -13,7 +13,7 @@ import { useAuth } from '../context/AuthContext';
 import { subscribeToShoppingItems } from '../services/shoppingRepository';
 import { subscribeToFavorites, addFavoriteToShoppingList } from '../services/favoriteRepository';
 import { subscribeToWeeklyPlan, getWeekId } from '../services/weeklyPlanRepository';
-import { ShoppingItem, FavoriteItem, WeeklyPlan } from '../models/types';
+import { FavoriteItem, WeeklyPlan } from '../models/types';
 import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 
 export default function DashboardScreen({ navigation }: any) {

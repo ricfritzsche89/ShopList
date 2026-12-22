@@ -1,4 +1,3 @@
-import React from 'react';
 import { NavigationContainer } from '@react-navigation/native';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
@@ -10,7 +9,6 @@ import { AuthProvider, useAuth } from '../context/AuthContext';
 // Screens
 import LoginScreen from '../screens/LoginScreen';
 import HouseholdScreen from '../screens/HouseholdScreen';
-import DashboardScreen from '../screens/DashboardScreen';
 import ShoppingListScreen from '../screens/ShoppingListScreen';
 import FavoritesScreen from '../screens/FavoritesScreen';
 import RecipeListScreen from '../screens/RecipeListScreen';
@@ -115,7 +113,7 @@ function MainTabs() {
 
 // === Haupt-Navigator: Prüft Auth-Status und leitet entsprechend weiter ===
 function RootNavigator() {
-  const { user, household, loading } = useAuth();
+  const { user, loading } = useAuth();
 
   if (loading) {
     return (
