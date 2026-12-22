@@ -99,7 +99,7 @@ export async function toggleBoughtStatus(
   householdId: string,
   itemId: string,
   currentStatus: boolean,
-  userId: string,
+  _userId: string,
   userName: string | null
 ): Promise<void> {
   const updates: Partial<ShoppingItem> = {
@@ -138,7 +138,7 @@ export async function clearBoughtItems(householdId: string): Promise<void> {
 export async function addMultipleShoppingItems(
   householdId: string,
   newItems: Omit<ShoppingItem, 'id' | 'listId' | 'createdAt'>[],
-  userId: string
+  _userId: string
 ): Promise<void> {
   const listId = getListId(householdId);
   const itemsRef = collection(db, 'shopping_lists', listId, 'items');

@@ -1,4 +1,3 @@
-import React from 'react';
 import { StyleSheet, Text, View, ScrollView, Platform } from 'react-native';
 import AppNavigator from './src/navigation/AppNavigator';
 import { isFirebaseConfigured } from './src/services/firebase';

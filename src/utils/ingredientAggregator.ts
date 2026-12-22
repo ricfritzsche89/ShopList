@@ -1,13 +1,6 @@
 import { RecipeIngredient, ShoppingItem } from '../models/types';
 import { normalizeAmount, denormalizeAmount, areUnitsCompatible } from './unitConverter';
 
-export interface AggregatedIngredient {
-  name: string;
-  quantity: number | null;
-  unit: string | null;
-  originalNames: string[]; // Um die ursprüngliche Schreibweise zu behalten
-}
-
 /**
  * Normalisiert einen Zutatennamen, um Duplikate besser zu erkennen.
  * Entfernt führende/nachfolgende Leerzeichen und wandelt in Kleinbuchstaben um.
@@ -35,7 +28,7 @@ export function aggregateIngredients(ingredients: RecipeIngredient[]): RecipeIng
   const result: RecipeIngredient[] = [];
 
   // 2. Innerhalb jeder Namensgruppe nach kompatiblen Einheiten aggregieren
-  map.forEach((items, normName) => {
+  map.forEach((items) => {
     const unmergedItems = [...items];
 
     while (unmergedItems.length > 0) {

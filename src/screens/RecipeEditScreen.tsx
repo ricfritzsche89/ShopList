@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import {
   StyleSheet,
   Text,
@@ -26,8 +26,6 @@ const RECIPE_CATEGORIES = [
   'Suppen', 'Salate', 'Beilagen', 'Desserts', 'Frühstück',
   'Grillen', 'Schnell & einfach'
 ];
-
-const UNITS = ['g', 'kg', 'ml', 'l', 'Stück', 'TL', 'EL', 'Prise', 'Packung', 'Dose', 'Flasche', 'Becher'];
 
 export default function RecipeEditScreen({ route, navigation }: any) {
   const { recipeId } = route.params || {};
